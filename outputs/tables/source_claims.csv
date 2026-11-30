@@ -1,6 +1,0 @@
-model,claimed_test_accuracy,claim_source,status_here
-Custom CNN (source model 1),0.9954,"source conclusion markdown, 99.54% test",NOT run locally - no torch/GPU
-ResNet18 transfer learning (source model 2),0.997,"source title + conclusion markdown, 99.7% test","NOT run locally - no torch/GPU, no ImageNet weights"
-LogReg on frozen HOG features (this run),,"this notebook, test subsample n=400","RUN locally, CPU, see model_comparison.csv"
-SVM-RBF on frozen HOG features (this run),,"this notebook, test subsample n=400","RUN locally, CPU, see model_comparison.csv"
-MLP-128 on frozen HOG features (this run),,"this notebook, test subsample n=400","RUN locally, CPU, see model_comparison.csv"
