@@ -1,0 +1,8 @@
+,precision,recall,f1-score,support
+notumor,0.7578,0.97,0.8509,100.0
+glioma,0.7273,0.64,0.6809,100.0
+meningioma,0.6548,0.55,0.5978,100.0
+pituitary,0.82,0.82,0.82,100.0
+accuracy,0.745,0.745,0.745,0.745
+macro avg,0.74,0.745,0.7374,400.0
+weighted avg,0.74,0.745,0.7374,400.0

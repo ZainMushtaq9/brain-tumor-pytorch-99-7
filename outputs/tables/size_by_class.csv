@@ -1,0 +1,7 @@
+,width,width,width,height,height,height
+,min,max,mean,min,max,mean
+label,,,,,,
+glioma,175,640,506.5,167,665,507.6
+meningioma,174,1275,486.7,195,1427,489.2
+notumor,150,1375,308.2,168,1446,319.5
+pituitary,201,1365,511.7,202,1365,511.4

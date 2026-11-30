@@ -1,0 +1,4 @@
+source_split,glioma,meningioma,notumor,pituitary
+test,188,196,214,202
+train,1400,1400,1400,1400
+val,212,204,186,198

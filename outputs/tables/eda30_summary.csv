@@ -1,0 +1,17 @@
+item,value
+total images,7200
+Training images,5600
+Testing images,1600
+classes,4
+images per class (Training),1400
+images per class (Testing),400
+distinct image sizes (W x H),447
+images at 512x512,5014
+RGB images,4129
+grayscale (L) images,3067
+unique md5 hashes,7013
+files sharing an md5 (within-split dups),340
+md5 hashes in both Training and Testing,0
+unreadable files,0
+source val size (half of Testing),800
+source test size (half of Testing),800
