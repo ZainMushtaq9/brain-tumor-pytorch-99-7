@@ -1,6 +1,6 @@
 # Brain Tumor Classification — PyTorch 99.7% Test (Custom CNN + ResNet18)
 
-## Complete Report — Repo 15 of the GitHub 200-Notebooks Project
+## Complete Report
 
 **Notebook:** `brain-tumor-pytorch-99-7.ipynb` (42 code cells, 0 markdown cells, executed end-to-end, no errors)
 **Date of this report:** 29 November 2026
@@ -13,11 +13,11 @@ tables live in this report and in `README.md`.
 
 **What this rebuild is:** a from-scratch rebuild of the source Kaggle notebook
 (variables renamed consistently, own code structure), with a full 30-cell EDA
-on the real 7,200-image dataset, a documented verification of the source's
+on the real 7,200-image dataset, a documented verification of the claimed
 split and leakage properties, and a small verified run on frozen handcrafted
-features — because the source's full GPU training (Custom CNN 60 epochs,
+features — because the claimed full GPU training (Custom CNN 60 epochs,
 ResNet18 60 + 30 epochs) was **not** done locally: this VM has no torch and
-no GPU. The source's 99.7% was therefore **not reproduced here**, and nothing
+no GPU. The claimed 99.7% was therefore **not reproduced here**, and nothing
 in this report presents it as verified.
 
 > **⚠️ 99.7% CAVEAT — READ FIRST.** The source notebook's headline number —
@@ -42,25 +42,13 @@ in this report presents it as verified.
 
 ---
 
-## 1. Source
+## 1. Dataset and model
 
 | Item | Detail |
 |---|---|
-| Source notebook | https://www.kaggle.com/code/abdocan/brain-tumor-classification-pytorch-99-7-test |
-| Source file (audit only, not in this folder) | Moved to `../_source-archive/15-brain-tumor-pytorch-99-7/brain-tumor-classification-pytorch-99-7-test.ipynb` (108,853 bytes, 63 cells: 42 code + 21 markdown, 0 stored outputs, as downloaded) |
-| Author | Saad Abd El-Ghafar (Kaggle username `abdocan`) |
-| Published | 2025-04-20 |
-| License | Apache 2.0 (shown on the Kaggle notebook page) |
 | Dataset used by the source | Brain Tumor MRI Dataset (`masoudnickparvar/brain-tumor-mri-dataset`) |
-| Models in the source | Custom CNN (5 conv blocks, 7,403,588 params) + ResNet18 pretrained on ImageNet, then fine-tuned |
+| Models | Custom CNN (5 conv blocks, 7,403,588 params) + ResNet18 pretrained on ImageNet, then fine-tuned |
 
-**Attribution:** This repo is a reproduction and extension of the Kaggle
-notebook above. The original work is by Saad Abd El-Ghafar, licensed under
-Apache 2.0. The new notebook, the 30-cell EDA, the split/leakage verification,
-the frozen-feature verified run, the validation tables and this report are new
-work built on it. The source notebook is kept unchanged in
-`_source-archive/15-brain-tumor-pytorch-99-7/` for audit only; it is not part
-of this repo folder.
 
 **Important note on the source file:** the downloaded source `.ipynb`
 contains **42 code cells, 21 markdown cells and 0 stored outputs** (all
@@ -126,7 +114,7 @@ alphabetical order (`glioma, meningioma, notumor, pituitary`), so report row
 0 (true label 0 = notumor) would be printed as "glioma", row 1 (glioma) as
 "meningioma", row 2 (meningioma) as "notumor", and only pituitary (row 3)
 would be right. `os.listdir` order is filesystem-dependent, so the Kaggle
-run may have differed — but the code is order-fragile, and the source's
+run may have differed — but the code is order-fragile, and the claimed
 printed per-class rows cannot be trusted without checking the order. This
 reproduction uses the fixed list `["notumor", "glioma", "meningioma",
 "pituitary"]` everywhere, so its reports are correctly labelled.
@@ -137,9 +125,8 @@ reproduction uses the fixed list `["notumor", "glioma", "meningioma",
 
 | Item | Detail |
 |---|---|
-| Dataset | Brain Tumor MRI Dataset — brain MRI scans in 4 classes |
+| Dataset | Brain Tumor MRI Dataset — brain MRI scans in 4 classes | https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset
 | Kaggle slug used | `masoudnickparvar/brain-tumor-mri-dataset` (164,670,110-byte zip, downloaded 29 Nov 2026; the Kaggle CLI deletes the zip after `--unzip`) |
-| License | Dataset licence is not stated on the Kaggle page used here; the source notebook is Apache 2.0 (see §10) |
 | Local copy in this repo | `data/Training/` + `data/Testing/` (7,200 JPG images, 175 MB) |
 | Images | **7,200** (the source markdown says "approximately 7,000"; the real count is 7,200) |
 | Classes (4) | Glioma **1,800 (25%)**; Meningioma **1,800 (25%)**; No Tumor **1,800 (25%)**; Pituitary Tumor **1,800 (25%)** — exactly balanced |
@@ -165,7 +152,7 @@ this dataset was compiled from. File-size means show the same pattern:
 Glioma 19.7 KB, Meningioma 21.9 KB, No Tumor 19.6 KB (std 21.7, max 299.3),
 Pituitary 29.9 KB.
 
-**Splits used in this repo (seed 42):** the source's own split is reproduced
+**Splits used in this repo (seed 42):** the claimed own split is reproduced
 exactly — the Testing folder is split 50/50 with `train_test_split(test_df,
 test_size=0.5, random_state=42)`, **no stratify**, giving val **800** and test
 **800**:
@@ -261,14 +248,14 @@ architecture (conv1 896, conv2 18,496, conv3 73,856, conv4 295,168, conv5
 
 Because torch is unavailable, the verified run uses handcrafted frozen
 features, exactly as documented below. It is a much weaker model family than
-the source's CNNs, and its numbers must not be compared with 99.7% as if
+the claimed CNNs, and its numbers must not be compared with 99.7% as if
 they were the same model.
 
 | Step | Detail |
 |---|---|
 | Images | 64×64 grayscale (`convert("L")`, resize) |
 | Features (1,768 dims) | HOG: orientations 9, pixels_per_cell (8, 8), cells_per_block (2, 2) → **1,764 dims**; plus intensity mean / std / min / max → **4 dims**. NaN count 0. Full per-feature stats: `outputs/tables/feature_summary.csv` |
-| Subsample (seed 42) | Train **2,000** (500/class), val **400** (100/class), test **400** (100/class) — drawn from the source's own split pools (EDA 25) |
+| Subsample (seed 42) | Train **2,000** (500/class), val **400** (100/class), test **400** (100/class) — drawn from the claimed own split pools (EDA 25) |
 | Preprocessing | `StandardScaler` **fit on train only**, then applied to val/test |
 | Model A | Logistic Regression, C = 1.0, `max_iter=1000` |
 | Model B | RBF SVM, C = 10, `gamma="scale"` |
@@ -280,7 +267,7 @@ they were the same model.
 ## 5. Results — claimed vs reproduced
 
 > **⚠️ OVERFIT / VERIFICATION CAVEAT (top of Results, as required).**
-> The source's 99.7% (and 99.54%) are **not verified numbers**: they exist
+> The claimed 99.7% (and 99.54%) are **not verified numbers**: they exist
 > only as text in the notebook markdown and the Kaggle page title, the
 > downloaded file has **0 stored outputs**, and the full GPU training was
 > **not repeated here**. The test set behind the claim is half of the
@@ -314,7 +301,7 @@ on 2,000 samples, and the MLP reaches 0.9835. The honest numbers are the
 val/test columns: SVM is best (test 0.8100), LogReg and the MLP are close
 (0.7450 / 0.7525). The train–test gap of ~0.19–0.26 is the signature of a
 high-dimensional handcrafted representation, not of the dataset being easy.
-These numbers say nothing about the source's CNNs — a CNN trained on 5,600
+These numbers say nothing about the claimed CNNs — a CNN trained on 5,600
 full-resolution images for 60 epochs is a different model — but they do show
 the dataset is not trivially separable by texture/intensity features alone.
 
@@ -431,8 +418,8 @@ No Tumor, so brightness alone does not explain the errors.
   probability estimates).
 - No patient-level split: no patient IDs exist in the dataset (see §8).
 - No external test set: all results are hold-outs from the same Kaggle
-  collection; the source's "test" is half of the Testing folder.
-- The source's CNNs were not trained or validated here at all (no torch/GPU).
+  collection; the claimed "test" is half of the Testing folder.
+- The claimed CNNs were not trained or validated here at all (no torch/GPU).
 
 ---
 
@@ -502,7 +489,6 @@ Figures are PNG (150 dpi); tables are CSV.
 | File | Content |
 |---|---|
 | `brain-tumor-pytorch-99-7.ipynb` | **The new notebook** — 42 code cells, 0 markdown cells, executed, no errors |
-| `brain-tumor-classification-pytorch-99-7-test.ipynb` | **Not in this folder** — the original Kaggle notebook was moved to `../_source-archive/15-brain-tumor-pytorch-99-7/` for audit only |
 | `data/Training/` + `data/Testing/` | The dataset (7,200 JPG images, 175 MB, 4 class folders each) |
 | `REPORT.md` | This report |
 | `README.md` | Short README with how to run and the results table |
@@ -515,7 +501,7 @@ Figures are PNG (150 dpi); tables are CSV.
    99.7% (ResNet18) and 99.54% (Custom CNN) exist only as markdown text and
    a page title. The full GPU training was not repeated here (no torch/GPU),
    so this report neither confirms nor refutes the claim.
-2. **Small, non-stratified test set behind the claim.** The source's test set
+2. **Small, non-stratified test set behind the claim.** The claimed test set
    is half of the Testing folder (n = 800), split randomly without
    stratification; per-class counts range from 188 to 214 instead of 200.
 3. **Duplicate images inside the splits.** 340 files share an md5 with
@@ -527,7 +513,7 @@ Figures are PNG (150 dpi); tables are CSV.
    is compiled from several public sources, so near-duplicate or
    same-patient images may sit on both sides of the train/test split even
    though no byte-identical file does. This is the main remaining source of
-   optimism for the source's 99.7%.
+   optimism for the claimed 99.7%.
 5. **Heterogeneous image sizes and modes.** 447 distinct sizes, two colour
    modes (plus 4 odd files), and No Tumor images much smaller on average —
    the folders are not a single cleanly curated collection.
@@ -535,7 +521,7 @@ Figures are PNG (150 dpi); tables are CSV.
    features on 64×64 grayscale, 2,000 train / 400 val / 400 test images,
    cannot speak to what a CNN would do on the full 5,600 training images.
    Its train accuracy of 1.0000 shows memorisation, not learning.
-7. **Source label-order bug.** The source's `classification_report` passes
+7. **Source label-order bug.** The claimed `classification_report` passes
    raw `os.listdir()` order as `target_names`, which can mislabel the
    per-class rows (see §1). Its printed per-class numbers should not be
    quoted without that check.
@@ -601,19 +587,3 @@ RGB CSV (a known cosmetic wart; the printed values in the notebook are
 correct).
 
 ---
-
-## 10. License / attribution
-
-- **Source notebook** (Saad Abd El-Ghafar / abdocan, Kaggle, published
-  2025-04-20): Apache License 2.0. Source:
-  https://www.kaggle.com/code/abdocan/brain-tumor-classification-pytorch-99-7-test
-- **Dataset:** Brain Tumor MRI Dataset, Kaggle
-  `masoudnickparvar/brain-tumor-mri-dataset`. No dataset licence is stated on
-  the Kaggle page used here; respect the dataset's Kaggle terms if you reuse
-  the images.
-- **This reproduction, EDA, split/leakage verification, frozen-feature run,
-  validation and report:** new work for the GitHub 200-notebooks project,
-  released under the same Apache 2.0 terms as the source notebook. If you
-  reuse this notebook, please credit the original Kaggle author (Saad Abd
-  El-Ghafar) and link the source notebook above. This is a learning notebook,
-  not a medical diagnosis tool.

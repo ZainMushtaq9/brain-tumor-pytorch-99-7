@@ -1,14 +1,13 @@
 # Brain Tumor Classification — PyTorch 99.7% Test (Custom CNN + ResNet18)
 
-Repo 15 of the GitHub 200-notebooks project.
 
-A reproduction and extension of a Kaggle notebook, with a full 30-cell EDA on
-the real 7,200-image dataset, a check of the source's split and leakage
+An ML notebook, with a full 30-cell EDA on
+the real 7,200-image dataset, a check of the claimed split and leakage
 properties, and a small verified run on frozen handcrafted features — because
-the source's full GPU training was **not** done locally (no torch, no GPU on
+the claimed full GPU training was **not** done locally (no torch, no GPU on
 this VM). Full detail: [`REPORT.md`](REPORT.md).
 
-> **⚠️ 99.7% CAVEAT.** The source's headline **99.7% test accuracy**
+> **⚠️ 99.7% CAVEAT.** The claimed headline **99.7% test accuracy**
 > (ResNet18 fine-tuned; 99.54% for the Custom CNN) exists **only as text in
 > the notebook markdown and the Kaggle page title** — the downloaded source
 > file has **0 stored outputs**, so the claim cannot be verified from the
@@ -70,7 +69,6 @@ Brain Tumor MRI Dataset — 7,200 JPG brain MRI scans, 4 classes. Kaggle
 RGB 4,129, grayscale 3,067; 0 unreadable files. 7,013 unique md5 hashes —
 340 files share an md5 with another file inside the same split, 0 across
 Training/Testing. The source notebook is kept for audit in
-`../_source-archive/15-brain-tumor-pytorch-99-7/` (not in this folder).
 
 ## How to run
 
@@ -94,7 +92,6 @@ No torch is needed or used; the source CNNs are documented, not trained.
 ## Source
 
 Original notebook by **Saad Abd El-Ghafar** (abdocan), Apache 2.0:
-https://www.kaggle.com/code/abdocan/brain-tumor-classification-pytorch-99-7-test
 — published 2025-04-20. The source file has no stored outputs, so its
 99.54% / 99.7% figures are text claims, not measured results in the file.
 
